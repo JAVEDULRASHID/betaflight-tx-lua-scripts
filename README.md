@@ -16,11 +16,9 @@
 - Baud rate - Set to 400K in EdgeTX/OpenTX for Crossfire, Tracer, ExpressLRS.
 
 ## Enable telemetry switch in Betaflight configurator
-
-- Connect the flight controller to the Betaflight Configurator in your local system (PC / Laptop).
-- Go to the receiver tab and enable the telemetry feature.
-- Below is the screenshot of the betaflight configurator interface.
-
+- Connect the flight controller to the Betaflight Configurator in your local system (PC / Laptop);
+- Go to the receiver tab and enable the telemetry feature;
+- Below is the screenshot of the betaflight configurator interface;
   ![alt text](assets/screenshot.jpg)
 
 **Note: If it is disabled then the radio controller with be waiting in the state of "Waiting for API Version" provided the drone is connected (bind) to the radio controller as well.**
@@ -110,3 +108,19 @@ Be aware that these versions are intended for testing / feedback only, and may b
 - For `make release`, you also need `git` and `zip` installed
 - Run `make` from the root folder
 - The installation files will be created in the `obj` folder. Copy the files to your transmitter as instructed in the '[Installing](#installing)' section as if you unzipped from a downloaded file.
+
+## Extra information on wobble
+### Setup 1: Auto wobble controller in your radio
+- Follow the instructions provided in the [video 1](https://www.youtube.com/watch?v=HDIxv31Egj0). Below is a brief summary of the setup.
+- Copy an existing model in your RC.
+- Select that model and add custom curves.
+- Add those curves to the mixes in Pitch and Roll channels and assign switch, delay up and slow up timings in specific mixes to properly time the activation and duration of the custom curves.
+- Stitch multiple copies of the created curves in the mixes to get repeatations. 
+- Test the setup in the RC first if the respective channels are bahaving in the right order or not as per the created curves.
+- If yes then test it with the Drone in Angle/Level Mode.
+
+### Setup 2: Improved auto wobble controller in your radio
+- Follow the instructions provided in the [video 2](https://www.youtube.com/watch?v=NczSDkKn9pY).
+- In short the instructions for creating this is almost similar to that of setup 1, except for the shape of the custom curves and assignemnt of logical switches to do infinite wobble movement with roll and pitch at the same time.
+
+
